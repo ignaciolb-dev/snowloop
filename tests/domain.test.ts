@@ -74,11 +74,11 @@ describe('plazos y última hora', () => {
     expect(D.requestExpiry(delivery, now)).toEqual(at('2027-01-06T10:00:00'));
     expect(D.paymentExpiry(delivery, at('2027-01-05T12:00:00'), now)).toEqual(at('2027-01-06T12:00:00'));
   });
-  it('última hora (<72 h): 6 h y 2 h, nunca más allá de la entrega', () => {
+  it('última hora (<72 h): 10 h y 4 h, nunca más allá de la entrega', () => {
     const now = at('2027-01-13T12:00:00');
     expect(D.isLastMinute(delivery, now)).toBe(true);
-    expect(D.requestExpiry(delivery, now)).toEqual(at('2027-01-13T18:00:00'));
-    expect(D.paymentExpiry(delivery, at('2027-01-13T13:00:00'), now)).toEqual(at('2027-01-13T15:00:00'));
+    expect(D.requestExpiry(delivery, now)).toEqual(at('2027-01-13T22:00:00'));
+    expect(D.paymentExpiry(delivery, at('2027-01-13T13:00:00'), now)).toEqual(at('2027-01-13T17:00:00'));
     expect(D.requestExpiry(delivery, at('2027-01-14T09:00:00')).getTime()).toBeLessThanOrEqual(delivery.getTime());
     expect(D.lastMinuteRules(delivery, now)).toEqual({ depositWithPayment: true, freeCancellation: false });
   });
