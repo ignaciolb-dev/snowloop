@@ -5,7 +5,7 @@ import { Snowloop, emptyDb } from './service';
 import { FakeGateway } from './payments';
 import type { Db } from './types';
 
-const FILE = process.env.SNOWLOOP_DB ?? path.join(process.cwd(), 'data', 'db.json');
+const FILE = process.env.SNOWLOOP_DB ?? (process.env.VERCEL ? '/tmp/snowloop-db.json' : path.join(process.cwd(), 'data', 'db.json'));
 const g = globalThis as unknown as { __sl?: Snowloop };
 
 export function getApp(): Snowloop {
